@@ -155,6 +155,42 @@ namespace MovieAPI.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("MovieAPI.Model.Domains.Actor", b =>
+                {
+                    b.Property<int>("ActorId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ActorId"));
+
+                    b.Property<string>("Bio")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Country")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("DateOfBirth")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("FirstName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("LastName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ProfilePicture")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("ActorId");
+
+                    b.ToTable("Actors");
+                });
+
             modelBuilder.Entity("MovieAPI.Model.Domains.ApplicationUser", b =>
                 {
                     b.Property<string>("Id")
@@ -225,6 +261,67 @@ namespace MovieAPI.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
+            modelBuilder.Entity("MovieAPI.Model.Domains.Director", b =>
+                {
+                    b.Property<int>("DirectorId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("DirectorId"));
+
+                    b.Property<string>("Bio")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Country")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("DateOfBirth")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("FirstName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("LastName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ProfilePicture")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("DirectorId");
+
+                    b.ToTable("Directors");
+                });
+
+            modelBuilder.Entity("MovieAPI.Model.Domains.Eposide", b =>
+                {
+                    b.Property<int>("EposideId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("EposideId"));
+
+                    b.Property<string>("EposideDiscription")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("EposideImageUrl")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("EposideName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("SeriesId")
+                        .HasColumnType("int");
+
+                    b.HasKey("EposideId");
+
+                    b.HasIndex("SeriesId");
+
+                    b.ToTable("Eposide");
+                });
+
             modelBuilder.Entity("MovieAPI.Model.Domains.Genre", b =>
                 {
                     b.Property<byte>("Id")
@@ -233,17 +330,12 @@ namespace MovieAPI.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<byte>("Id"));
 
-                    b.Property<int?>("MovieId")
-                        .HasColumnType("int");
-
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("MovieId");
 
                     b.HasIndex("Name");
 
@@ -274,7 +366,6 @@ namespace MovieAPI.Migrations
                         .HasColumnType("varbinary(max)");
 
                     b.Property<string>("StoreLine")
-                        .IsRequired()
                         .HasMaxLength(1000)
                         .HasColumnType("nvarchar(1000)");
 
@@ -288,6 +379,224 @@ namespace MovieAPI.Migrations
                     b.HasIndex("Title");
 
                     b.ToTable("Movies");
+                });
+
+            modelBuilder.Entity("MovieAPI.Model.Domains.Rating", b =>
+                {
+                    b.Property<int>("RatingId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("RatingId"));
+
+                    b.Property<int>("ApplicationUserId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ApplicationUserId1")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("MovieId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("RatingDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<decimal>("RatingScore")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("SeriesId")
+                        .HasColumnType("int");
+
+                    b.HasKey("RatingId");
+
+                    b.HasIndex("ApplicationUserId1");
+
+                    b.HasIndex("MovieId");
+
+                    b.HasIndex("SeriesId");
+
+                    b.ToTable("Ratings");
+                });
+
+            modelBuilder.Entity("MovieAPI.Model.Domains.Recommendation", b =>
+                {
+                    b.Property<int>("RecommendationId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("RecommendationId"));
+
+                    b.Property<DateTime>("RecommendationDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("RecommendationText")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("RecommendationId");
+
+                    b.ToTable("Recommendations");
+                });
+
+            modelBuilder.Entity("MovieAPI.Model.Domains.Review", b =>
+                {
+                    b.Property<int>("ReviewId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ReviewId"));
+
+                    b.Property<int>("ApplicationUserId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ApplicationUserId1")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("MovieId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("ReviewDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ReviewText")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("SeriesId")
+                        .HasColumnType("int");
+
+                    b.HasKey("ReviewId");
+
+                    b.HasIndex("ApplicationUserId1");
+
+                    b.HasIndex("MovieId");
+
+                    b.HasIndex("SeriesId");
+
+                    b.ToTable("Reviews");
+                });
+
+            modelBuilder.Entity("MovieAPI.Model.Domains.Series", b =>
+                {
+                    b.Property<int>("SeriesId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("SeriesId"));
+
+                    b.Property<decimal>("BoxOfficeRevenue")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("Budget")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("Language")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PosterImage")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ProductionStudio")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("ReleaseYear")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("RuntimeperEpisode")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Synopsis")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("TrailerVideoURL")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("SeriesId");
+
+                    b.ToTable("Series");
+                });
+
+            modelBuilder.Entity("MovieAPI.Model.Domains.Subscription", b =>
+                {
+                    b.Property<int>("SubscriptionId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("SubscriptionId"));
+
+                    b.Property<DateTime>("SubscriptionDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<decimal>("SubscriptionPlan")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("SubscriptionId");
+
+                    b.ToTable("Subscriptions");
+                });
+
+            modelBuilder.Entity("MovieAPI.Model.Domains.WatchListMoviesSeries", b =>
+                {
+                    b.Property<int>("WatchListMoviesSeriesId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("WatchListMoviesSeriesId"));
+
+                    b.Property<int>("MovieId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SeriesId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("WatchlistId")
+                        .HasColumnType("int");
+
+                    b.HasKey("WatchListMoviesSeriesId");
+
+                    b.HasIndex("MovieId");
+
+                    b.HasIndex("SeriesId");
+
+                    b.HasIndex("WatchlistId");
+
+                    b.ToTable("WatchListMoviesSeries");
+                });
+
+            modelBuilder.Entity("MovieAPI.Model.Domains.Watchlist", b =>
+                {
+                    b.Property<int>("WatchlistId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("WatchlistId"));
+
+                    b.Property<int>("ApplicationUserId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ApplicationUserId1")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("WatchlistName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("WatchlistId");
+
+                    b.HasIndex("ApplicationUserId1");
+
+                    b.ToTable("Watchlists");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -341,16 +650,116 @@ namespace MovieAPI.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("MovieAPI.Model.Domains.Genre", b =>
+            modelBuilder.Entity("MovieAPI.Model.Domains.Eposide", b =>
                 {
-                    b.HasOne("MovieAPI.Model.Domains.Movie", null)
-                        .WithMany("Genres")
-                        .HasForeignKey("MovieId");
+                    b.HasOne("MovieAPI.Model.Domains.Series", "Series")
+                        .WithMany("Eposides")
+                        .HasForeignKey("SeriesId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Series");
+                });
+
+            modelBuilder.Entity("MovieAPI.Model.Domains.Rating", b =>
+                {
+                    b.HasOne("MovieAPI.Model.Domains.ApplicationUser", "ApplicationUser")
+                        .WithMany()
+                        .HasForeignKey("ApplicationUserId1");
+
+                    b.HasOne("MovieAPI.Model.Domains.Movie", "Movie")
+                        .WithMany()
+                        .HasForeignKey("MovieId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("MovieAPI.Model.Domains.Series", "Series")
+                        .WithMany()
+                        .HasForeignKey("SeriesId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ApplicationUser");
+
+                    b.Navigation("Movie");
+
+                    b.Navigation("Series");
+                });
+
+            modelBuilder.Entity("MovieAPI.Model.Domains.Review", b =>
+                {
+                    b.HasOne("MovieAPI.Model.Domains.ApplicationUser", "ApplicationUser")
+                        .WithMany()
+                        .HasForeignKey("ApplicationUserId1");
+
+                    b.HasOne("MovieAPI.Model.Domains.Movie", "Movie")
+                        .WithMany()
+                        .HasForeignKey("MovieId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("MovieAPI.Model.Domains.Series", "Series")
+                        .WithMany()
+                        .HasForeignKey("SeriesId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ApplicationUser");
+
+                    b.Navigation("Movie");
+
+                    b.Navigation("Series");
+                });
+
+            modelBuilder.Entity("MovieAPI.Model.Domains.WatchListMoviesSeries", b =>
+                {
+                    b.HasOne("MovieAPI.Model.Domains.Movie", "Movie")
+                        .WithMany("WatchListMoviesSeries")
+                        .HasForeignKey("MovieId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("MovieAPI.Model.Domains.Series", "Series")
+                        .WithMany("WatchListMoviesSeries")
+                        .HasForeignKey("SeriesId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("MovieAPI.Model.Domains.Watchlist", null)
+                        .WithMany("WatchListMoviesSeries")
+                        .HasForeignKey("WatchlistId");
+
+                    b.Navigation("Movie");
+
+                    b.Navigation("Series");
+                });
+
+            modelBuilder.Entity("MovieAPI.Model.Domains.Watchlist", b =>
+                {
+                    b.HasOne("MovieAPI.Model.Domains.ApplicationUser", "ApplicationUser")
+                        .WithMany()
+                        .HasForeignKey("ApplicationUserId1")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ApplicationUser");
                 });
 
             modelBuilder.Entity("MovieAPI.Model.Domains.Movie", b =>
                 {
-                    b.Navigation("Genres");
+                    b.Navigation("WatchListMoviesSeries");
+                });
+
+            modelBuilder.Entity("MovieAPI.Model.Domains.Series", b =>
+                {
+                    b.Navigation("Eposides");
+
+                    b.Navigation("WatchListMoviesSeries");
+                });
+
+            modelBuilder.Entity("MovieAPI.Model.Domains.Watchlist", b =>
+                {
+                    b.Navigation("WatchListMoviesSeries");
                 });
 #pragma warning restore 612, 618
         }
