@@ -319,7 +319,7 @@ namespace MovieAPI.Migrations
 
                     b.HasIndex("SeriesId");
 
-                    b.ToTable("Eposide");
+                    b.ToTable("Eposides");
                 });
 
             modelBuilder.Entity("MovieAPI.Model.Domains.Genre", b =>
