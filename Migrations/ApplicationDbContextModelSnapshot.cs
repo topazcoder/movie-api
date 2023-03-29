@@ -381,6 +381,52 @@ namespace MovieAPI.Migrations
                     b.ToTable("Movies");
                 });
 
+            modelBuilder.Entity("MovieAPI.Model.Domains.MovieActors", b =>
+                {
+                    b.Property<int>("MovieActorsId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("MovieActorsId"));
+
+                    b.Property<int>("ActorId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("MovieId")
+                        .HasColumnType("int");
+
+                    b.HasKey("MovieActorsId");
+
+                    b.HasIndex("ActorId");
+
+                    b.HasIndex("MovieId");
+
+                    b.ToTable("MovieActors");
+                });
+
+            modelBuilder.Entity("MovieAPI.Model.Domains.MovieDirectors", b =>
+                {
+                    b.Property<int>("MovieDirectorsId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("MovieDirectorsId"));
+
+                    b.Property<int>("DirectorId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("MovieId")
+                        .HasColumnType("int");
+
+                    b.HasKey("MovieDirectorsId");
+
+                    b.HasIndex("DirectorId");
+
+                    b.HasIndex("MovieId");
+
+                    b.ToTable("MovieDirectors");
+                });
+
             modelBuilder.Entity("MovieAPI.Model.Domains.Rating", b =>
                 {
                     b.Property<int>("RatingId")
@@ -526,6 +572,52 @@ namespace MovieAPI.Migrations
                     b.ToTable("Series");
                 });
 
+            modelBuilder.Entity("MovieAPI.Model.Domains.SeriesActor", b =>
+                {
+                    b.Property<int>("SeriesActorId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("SeriesActorId"));
+
+                    b.Property<int>("ActorId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SeriesId")
+                        .HasColumnType("int");
+
+                    b.HasKey("SeriesActorId");
+
+                    b.HasIndex("ActorId");
+
+                    b.HasIndex("SeriesId");
+
+                    b.ToTable("SeriesActors");
+                });
+
+            modelBuilder.Entity("MovieAPI.Model.Domains.SeriesDirectors", b =>
+                {
+                    b.Property<int>("SeriesDirectorsId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("SeriesDirectorsId"));
+
+                    b.Property<int>("DirectorId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SeriesId")
+                        .HasColumnType("int");
+
+                    b.HasKey("SeriesDirectorsId");
+
+                    b.HasIndex("DirectorId");
+
+                    b.HasIndex("SeriesId");
+
+                    b.ToTable("SeriesDirectors");
+                });
+
             modelBuilder.Entity("MovieAPI.Model.Domains.Subscription", b =>
                 {
                     b.Property<int>("SubscriptionId")
@@ -661,6 +753,44 @@ namespace MovieAPI.Migrations
                     b.Navigation("Series");
                 });
 
+            modelBuilder.Entity("MovieAPI.Model.Domains.MovieActors", b =>
+                {
+                    b.HasOne("MovieAPI.Model.Domains.Actor", "Actor")
+                        .WithMany()
+                        .HasForeignKey("ActorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("MovieAPI.Model.Domains.Movie", "Movie")
+                        .WithMany()
+                        .HasForeignKey("MovieId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Actor");
+
+                    b.Navigation("Movie");
+                });
+
+            modelBuilder.Entity("MovieAPI.Model.Domains.MovieDirectors", b =>
+                {
+                    b.HasOne("MovieAPI.Model.Domains.Director", "Director")
+                        .WithMany()
+                        .HasForeignKey("DirectorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("MovieAPI.Model.Domains.Movie", "Movie")
+                        .WithMany()
+                        .HasForeignKey("MovieId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Director");
+
+                    b.Navigation("Movie");
+                });
+
             modelBuilder.Entity("MovieAPI.Model.Domains.Rating", b =>
                 {
                     b.HasOne("MovieAPI.Model.Domains.ApplicationUser", "ApplicationUser")
@@ -711,6 +841,44 @@ namespace MovieAPI.Migrations
                     b.Navigation("Series");
                 });
 
+            modelBuilder.Entity("MovieAPI.Model.Domains.SeriesActor", b =>
+                {
+                    b.HasOne("MovieAPI.Model.Domains.Actor", "Actor")
+                        .WithMany()
+                        .HasForeignKey("ActorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("MovieAPI.Model.Domains.Series", "Series")
+                        .WithMany()
+                        .HasForeignKey("SeriesId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Actor");
+
+                    b.Navigation("Series");
+                });
+
+            modelBuilder.Entity("MovieAPI.Model.Domains.SeriesDirectors", b =>
+                {
+                    b.HasOne("MovieAPI.Model.Domains.Director", "Director")
+                        .WithMany("SeriesDirectors")
+                        .HasForeignKey("DirectorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("MovieAPI.Model.Domains.Series", "Series")
+                        .WithMany("SeriesDirectors")
+                        .HasForeignKey("SeriesId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Director");
+
+                    b.Navigation("Series");
+                });
+
             modelBuilder.Entity("MovieAPI.Model.Domains.WatchListMoviesSeries", b =>
                 {
                     b.HasOne("MovieAPI.Model.Domains.Movie", "Movie")
@@ -745,6 +913,11 @@ namespace MovieAPI.Migrations
                     b.Navigation("ApplicationUser");
                 });
 
+            modelBuilder.Entity("MovieAPI.Model.Domains.Director", b =>
+                {
+                    b.Navigation("SeriesDirectors");
+                });
+
             modelBuilder.Entity("MovieAPI.Model.Domains.Movie", b =>
                 {
                     b.Navigation("WatchListMoviesSeries");
@@ -753,6 +926,8 @@ namespace MovieAPI.Migrations
             modelBuilder.Entity("MovieAPI.Model.Domains.Series", b =>
                 {
                     b.Navigation("Eposides");
+
+                    b.Navigation("SeriesDirectors");
 
                     b.Navigation("WatchListMoviesSeries");
                 });
